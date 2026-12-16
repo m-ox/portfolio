@@ -21,10 +21,10 @@ const ControlPanelCL: FC = () => {
 
   return (
     <div className={styles.panel}>
-      <div className={styles.control}>
+      <div className={`${styles.control} ${styles.sillyMode}`}>
         <Toggle
           id="motion-toggle"
-          label="Silly Mode (desktop only)"
+          label="Silly Mode"
           value={motion}
           onToggle={setMotion}
         />

@@ -12,8 +12,8 @@ import Throwy from '../Throwy/Throwy.astro';
     <p>
       Somewhere between structured logic and creative residue.<br />
     </p>
-    <p style="font-family: monospace; font-size: .7rem; color: #555;">
-      Tip: Want to have some fun? If you're in desktop mode you can activate silly mode!
+    <p class="silly-mode-tip" style="font-family: monospace; font-size: .7rem; color: #555;">
+      Tip: Want to have some fun? Try Silly Mode!
     </p>
   </Card>
 
@@ -26,3 +26,11 @@ import Throwy from '../Throwy/Throwy.astro';
     </p>
   </Card>
 </div>
+
+<style>
+  @media (width < 768px) {
+    .silly-mode-tip {
+      display: none;
+    }
+  }
+</style>
