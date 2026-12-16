@@ -24,7 +24,7 @@
 }
 
 :global(.plant) {
-  transform: translate(1267.39px) translateY(-255.212px) rotateX(8deg) rotateY(8deg);
+  transform: translateX(min(1267.39px, calc(100vw - 16rem))) translateY(-255.212px) rotateX(8deg) rotateY(8deg);
   position: absolute;
   z-index: 9999;
 }
@@ -36,7 +36,7 @@
 }
 
 :global(.glasses) {
-  transform: translateX(602.017px) translateY(-312.035px) rotateX(8deg) rotateY(8deg);
+  transform: translateX(min(602.017px, calc(100vw - 16rem))) translateY(-312.035px) rotateX(8deg) rotateY(8deg);
   position: absolute;
   z-index: 9999;
 }

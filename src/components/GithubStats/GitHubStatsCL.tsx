@@ -45,6 +45,7 @@ const GitHubStats: FC = () => {
 
   const baseStyle = {
     width: isMobile ? "100%" : "25rem",
+    maxWidth: "100%",
     height: isMobile ? "100%" : state.error ? "40rem" : "30rem",
     position: "relative" as const,
   };
