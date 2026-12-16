@@ -6,7 +6,9 @@ if (process.env.NODE_ENV !== 'production') {
 
 export async function GET() {
   try {
+    const signal = AbortSignal.timeout(25_000);
     const res = await fetch("https://api.github.com/user/repos?per_page=100", {
+      signal,
       headers: {
         Authorization: `token ${process.env.GITHUB_TOKEN}`,
         "User-Agent": "astro-app",
@@ -20,8 +22,9 @@ export async function GET() {
       });
     }
 
-    const repos = await res.json();
-    // console.log(repos.map(r => ({ name: r.name, stars: r.stargazers_count })));
+    const repos = (await res.json()).filter(
+      (repo: { visibility: string }) => repo.visibility === "public",
+    );
 
     // Preprocessing
     const totalRepos = repos.length;
@@ -29,20 +32,30 @@ export async function GET() {
     const totalForks = repos.reduce((sum: any, repo: { forks_count: any; }) => sum + (repo.forks_count || 0), 0);
     const commitMessages: string[] = [];
 
-    for (const repo of repos) {
-      const commitsRes = await fetch(repo.commits_url.replace("{/sha}", ""), {
-        headers: {
-          Authorization: `token ${process.env.GITHUB_TOKEN}`,
-          "User-Agent": "astro-app",
-        },
-      });
-      if (commitsRes.ok) {
-        const commits = await commitsRes.json();
-        for (const c of commits) {
-          if (c && c.commit && c.commit.message) {
-            commitMessages.push(c.commit.message);
+    let complete = true;
+    const batchSize = 4;
+    for (let index = 0; index < repos.length; index += batchSize) {
+      const commitsByRepo = await Promise.all(
+        repos.slice(index, index + batchSize).map(async (repo: { commits_url: string }) => {
+          const response = await fetch(repo.commits_url.replace("{/sha}", ""), {
+            signal,
+            headers: {
+              Authorization: `token ${process.env.GITHUB_TOKEN}`,
+              "User-Agent": "astro-app",
+            },
+          });
+
+          if (response.status === 409) return []; // Empty repository.
+          if (!response.ok) {
+            complete = false;
+            return [];
           }
-        }
+          return response.json();
+        }),
+      );
+
+      for (const commit of commitsByRepo.flat()) {
+        if (commit?.commit?.message) commitMessages.push(commit.commit.message);
       }
     }
 
@@ -74,9 +87,14 @@ export async function GET() {
       totalForks,
     };
 
+    const headers = new Headers({ "Content-Type": "application/json" });
+    if (complete) {
+      headers.set("Vercel-CDN-Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+    }
+
     return new Response(JSON.stringify(stats), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers,
     });
 
   } catch (e: any) {
