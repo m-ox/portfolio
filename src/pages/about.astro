@@ -10,12 +10,12 @@ import Layout from '../layouts/Layout.astro';
   <section class="section-container">
     <Card cardIndex={5} title="About Me">
       <div class="about-flex">
-        <img src="/maud.webp" loading="lazy" alt="Maud Nordby" style="width: 200px; height:  200px; border-radius: 50%; object-fit: cover;" />
+        <img src="/maud.webp" loading="lazy" alt="Marlena “Maud” Hirsch Nordby" style="width: 200px; height:  200px; border-radius: 50%; object-fit: cover;" />
 
         <div style="text-align: left; display: grid; gap: 1.5rem;">
-          <div><strong>Name:</strong> Marlena "Maud" Nordby</div>
+          <div><strong>Name:</strong> Marlena “Maud” Hirsch Nordby</div>
           <div><strong>Location:</strong> Montana, USA</div>
-          <div><strong>Experience:</strong> 3+ years professionally, full-stack</div>
+          <div><strong>Experience:</strong> Building software since 2021, with a frontend focus and full-stack experience</div>
           <div><strong>Favorite Stack:</strong> React, TypeScript, PostgreSQL (PERN-adjacent)</div>
           <div><strong>Recent Focus:</strong> Privacy-conscious healthcare, FHIR standards, PHI compliance</div>
           <div><strong>Values:</strong> Clear UX, smooth state management, async collaboration, work-hard-play-hard</div>
@@ -28,7 +28,10 @@ import Layout from '../layouts/Layout.astro';
     <div class="about-container">
       <Card cardIndex={7} title="Summary">
         <p class="about-summary">
-          I’m a <span class="hl-1">full-stack software engineer</span> who thrives on turning real-world problems into <span class="hl-2">user-centered, performant systems</span>. I’ve contributed to projects ranging from <span class="hl-3">Java and Node backends</span> to <span class="hl-4">TypeScript frontends built with React and Electron</span>. Much of my recent work has focused on building intuitive healthcare tools in <span class="hl-1">FHIR-compliant environments</span>, where I value <span class="hl-2">clean interfaces</span> and <span class="hl-3">ethical responsibility</span>. I move easily between feature development, refactoring, and internal documentation, and I gravitate toward <span class="hl-4">mission-driven teams</span> that prioritize clarity and autonomy.
+          I’m a <span class="hl-1">frontend engineer with full-stack experience</span>, and I can own the frontend from the first requirements conversation through release. I ask who needs the feature, what they’re trying to get done, and what should happen when things go wrong. That’s how I catch <span class="hl-2">edge cases</span> early, from missing data and permission limits to errors people need to recover from.
+        </p>
+        <p class="about-summary">
+          I build <span class="hl-3">accessibility</span> into the work from the start, including keyboard navigation, focus management, and Section 508 requirements. I work closely with designers to carry their intent through to the finished interface and with stakeholders to clarify priorities and make tradeoffs together. Most of my career has been on the frontend, and I’m comfortable following a problem through the <span class="hl-4">API and data layer</span> when the feature calls for it.
         </p>
       </Card>
 
@@ -41,7 +44,10 @@ import Layout from '../layouts/Layout.astro';
             'Spring Boot', 'MongoDB', 'Azure', 'EmailJS', 'Svelte',
             'Vite', 'Bun', 'SCSS', 'MaterialUI', 'TailwindCSS',
             'RESTful APIs', 'Agile', 'Git', 'CI/CD', 'Testing',
-            '508 Compliance', 'Jest', 'Vitest', 'SEO Optimization'
+            'Section 508 Compliance', 'Web Accessibility', 'Jest', 'Vitest',
+            'SEO Optimization', 'Responsive Design', 'Component Libraries',
+            'Supabase', 'SQLite', 'Vercel', 'Discord Bot Development',
+            'Ollama', 'LLM Fine-Tuning'
           ].map(type => (
             <Tag type={type} />
           ))}
