@@ -96,7 +96,7 @@ const GitHubStats: FC = () => {
         {state.data && (
           <motion.div
             key="data"
-            style={baseStyle}
+            style={{ ...baseStyle, height: "auto" }}
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 50 }}
@@ -107,7 +107,7 @@ const GitHubStats: FC = () => {
               {isFinite(state.data.totalCommits)
                 ? (state.data.totalCommits / 365).toFixed(1)
                 : "?"}{" "}
-              per day — seek help.)
+              per day... seek help.)
             </p>
             <p>
               <strong>Most common first word:</strong>{" "}
@@ -130,9 +130,8 @@ const GitHubStats: FC = () => {
             <pre
               style={{
                 whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere",
                 fontSize: "0.85rem",
-                height: "6rem",
-                overflow: "auto",
               }}
             >
               <i>"{state.data.longestMessage}"</i>
