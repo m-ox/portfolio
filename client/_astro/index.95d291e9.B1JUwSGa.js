@@ -1,0 +1,1 @@
+const o="_throwy_dx65h_1",s="_grab_dx65h_11",_="_grabbing_dx65h_15",f={throwy:o,grab:s,grabbing:_},l="_panel_1jjfl_1",e="_control_1jjfl_10",t="_sillyMode_1jjfl_19",b={panel:l,control:e,sillyMode:t},n="_toggle_feers_1",r="_label_feers_12",c="_slider_feers_18",a="_on_feers_38",g="_off_feers_45",d={toggle:n,label:r,slider:c,on:a,off:g};export{d as a,b,f as s};
